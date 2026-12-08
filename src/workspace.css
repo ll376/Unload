@@ -1,0 +1,38 @@
+.workspace-grid { display: grid; gap: 16px; min-width: 0; align-items: start; }
+.workspace-grid > .cloud-page { width: 100%; margin: 0; min-width: 0; }
+.today-rail { display: grid; gap: 10px; min-width: 0; }
+.today-rail-title { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.today-rail-title h1 { margin: 0; font-size: 1.25rem; }
+.today-rail-title .date-line { margin: 0; }
+.today-rail-title a { margin-left: auto; }
+.today-rail .day-board { grid-template-columns: minmax(0, 1fr); gap: 9px; }
+.today-rail .slot-row:not(.done) { grid-template-columns: minmax(0, 1fr); }
+.today-rail :is(.energy-panel,.slot-panel) { padding: 13px; }
+.energy-difference { color: var(--forest); font-size: .88rem; line-height: 1.55; margin: 10px 0 4px; }
+.capture-button { margin-bottom: 12px; }
+.calendar-entry-actions { margin-block: 7px 10px; }
+.long-message { overflow-wrap: anywhere; }
+.long-message summary { cursor: pointer; }
+.workspace-grid .cloud-page { height: min(740px, calc(var(--chat-window, 100dvh) - 147px)); }
+.workspace-grid .feedback { margin: 0; }
+@media (min-width: 960px) {
+  .app:has(.workspace-grid) .shell { max-width: 1240px; }
+  .workspace-grid { grid-template-columns: minmax(0, 1.64fr) minmax(300px, 1fr); }
+  .today-rail { max-height: min(740px, calc(100dvh - 147px)); overflow-y: auto; scrollbar-gutter: stable; padding: 1px 4px 4px 1px; }
+}
+@media (max-width: 959px) {
+  .workspace-grid .cloud-page { height: min(740px, calc(var(--chat-window, 100dvh) - 140px)); }
+  .workspace-grid .cloud-page.keyboard-open { height: calc(var(--chat-window, 100dvh) - 78px); }
+}
+
+.home-summaries { display:grid; grid-template-columns: minmax(0,1fr); gap:12px; margin:16px 0 10px; }
+.home-summary { min-width:0; display:flex; flex-direction:column; align-items:stretch; }
+.home-summary h2 { margin:0; }
+.home-summary > .secondary { align-self:flex-start; margin-top:auto; }
+.home-summary .section-heading { flex-wrap:wrap; }
+.home-summary .task-line { margin-bottom:5px; }
+.calendar-dots .fixed, .calendar-legend .fixed { background:#69838b; }
+.fixed-line { margin-bottom:5px; }
+.capture-option { display:flex !important; gap:8px; align-items:center; }
+.capture-option input { width:auto; }
+@media (min-width:960px) { .home-summaries { grid-template-columns:repeat(3,minmax(0,1fr)); } }

@@ -1,0 +1,89 @@
+.settings-link { display: inline-flex; align-items: center; gap: 6px; padding: 8px 11px; border-radius: 12px; background: #e9eee3; color: var(--forest); font-weight: 650; min-height: 42px; }
+.today-hero { margin-bottom: 16px; }
+.energy-panel h2, .cloud-invite h2 { margin: 0; }
+.focus-details { margin-top: 12px; }
+.focus-details summary, .task-group summary, .memory-panel summary, .data-panel summary { cursor: pointer; font-weight: 680; padding-block: 7px; }
+.focus-details .task-line:first-of-type { margin-top: 8px; }
+.task-line { display: flex; align-items: center; gap: 12px; justify-content: space-between; width: 100%; min-height: 54px; padding: 9px 6px; border: 0; border-radius: 0; border-top: 1px solid var(--line); text-align: start; background: transparent; color: var(--ink); }
+.task-line > span { display: grid; min-width: 0; gap: 3px; overflow-wrap: anywhere; }
+.task-line > svg { flex-shrink: 0; color: #658060; }
+.task-line small { font-size: .81rem; color: var(--muted); }
+.task-line:is(:hover,:focus-visible) { background: #edf2e7; }
+.product-section { margin-top: 22px; }
+.cloud-invite { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 16px; }
+.cloud-invite img { width: 49px; }
+.cloud-invite > div { flex: 1 1 150px; }
+.cloud-invite p { margin: 3px 0; }
+.task-groups { display: grid; gap: 12px; }
+.task-group summary span, .memory-panel summary span { margin-left: 6px; }
+.task-detail-status { color: var(--forest); font-weight: 650; }
+.task-facts { display: grid; grid-template-columns: auto minmax(0,1fr); column-gap: 14px; row-gap: 8px; }
+.task-facts dd { margin: 0; overflow-wrap: anywhere; }
+.task-facts dt { color: var(--muted); }
+.task-notes { white-space: pre-wrap; overflow-wrap: anywhere; }
+.dialog-actions.wrap { flex-wrap: wrap; justify-content: flex-start; }
+.calendar-toolbar, .calendar-nav { display: flex; align-items: center; gap: 6px; }
+.calendar-toolbar { justify-content: space-between; flex-wrap: wrap; margin-bottom: 12px; }
+.calendar-nav button { min-height: 43px; min-width: 37px; }
+.calendar-grid { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: 3px; text-align: center; }
+.calendar-weekday { color: var(--muted); font-size: .83rem; padding: 3px; }
+.calendar-day { display: grid; place-items: center; min-width: 0; min-height: 49px; padding: 4px 2px; border: 1px solid transparent; border-radius: 10px; background: #f2f5ed; color: var(--ink); font-size: 1rem; }
+.calendar-day.outside { color: #596757; background: transparent; }
+.calendar-day[aria-current=date] { font-weight: 750; border-color: #aac19e; }
+.calendar-day[aria-pressed=true] { background: #dbe8d4; border-color: #8fa987; }
+.calendar-dots, .calendar-legend, .calendar-legend span { display: flex; align-items: center; gap: 3px; }
+.calendar-dots { min-height: 7px; max-width: 100%; flex-wrap: wrap; justify-content: center; }
+.calendar-legend { gap: 7px 13px; flex-wrap: wrap; margin-top: 12px; color: var(--muted); font-size: .79rem; }
+.calendar-legend i, .calendar-dots i { width: 6px; height: 6px; border-radius: 100%; background: #6a8460; flex-shrink: 0; }
+.calendar-legend .target, .calendar-dots .target { background: #9b8251; }
+.calendar-legend .due, .calendar-dots .due { background: #a15e4d; }
+.calendar-legend .done, .calendar-dots .done { background: #737f73; }
+.calendar-legend .wait, .calendar-dots .wait { background: #577b8c; }
+.calendar-agenda { margin-top: 12px; }
+.calendar-agenda .section-heading { flex-wrap: wrap; }
+.cloud-page { display: flex; flex-direction: column; gap: 12px; max-width: 760px; margin-inline: auto; height: min(700px, calc(var(--chat-window, 100dvh) - 155px)); min-height: 0; }
+.cloud-header { display: flex; align-items: center; gap: 10px; }
+.cloud-header h1 { margin: 0; font-size: 1.45rem; }
+.cloud-header p { margin: 3px 0 0; }
+.cloud-header > a { margin-left: auto; }
+.cloud-avatar { display: grid; place-items: center; width: 48px; height: 48px; flex-shrink: 0; background: #e9f0e4; border-radius: 16px; }
+.cloud-avatar img { width: 38px; }
+.cloud-active { animation: breathe-cloud 2s ease-in-out infinite; }
+@keyframes breathe-cloud { 50% { background: #cedfc7; } }
+.cloud-page .chat-feed { flex: 1 1 0; min-height: 48px; max-height: none; }
+.cloud-page .chat-compose { flex-direction: column; align-items: stretch; gap: 5px; }
+.cloud-page :is(.cloud-header, .chat-compose, .proposal-bar, .chat-failure) { flex-shrink: 0; }
+.cloud-page .proposal-bar span { max-height: 48px; overflow: auto; }
+.cloud-page .chat-failure p { max-height: 54px; overflow: auto; }
+.app:has(.cloud-page) .shell { padding-top: 10px; }
+.app:has(.cloud-page) .site-footer { display: none; }
+.chat-empty { text-align: center; padding: 20px 0; align-self: center; }
+.chat-empty img { width: 62px; }
+.chat-empty h2 { margin: 6px 0; font-size: 1.19rem; }
+.chat-empty .chips { justify-content: center; margin: 12px 0 0; }
+.earlier { justify-self: center; }
+.chat-failure { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.chat-failure p { flex: 1 1 190px; margin: 0; overflow-wrap: anywhere; }
+.compose-actions { display: flex; justify-content: flex-end; gap: 6px; flex-wrap: wrap; }
+.cloud-page .chat-compose textarea { scroll-margin-bottom: 85px; }
+.memory-panel, .data-panel { margin-top: 14px; }
+.memory-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; padding: 10px 0; border-top: 1px solid var(--line); }
+.memory-row p { margin: 4px 0; overflow-wrap: anywhere; }
+.memory-row > div:first-child { flex: 1 1 220px; min-width: 0; }
+:is(.task-group,.energy-panel,.calendar-panel,.calendar-agenda,.cloud-page,.dialog) :is(button, .primary, .secondary) { min-height: 44px; }
+@media (max-width: 720px) {
+  .cloud-page { height: calc(var(--chat-window, 100dvh) - 155px); }
+  .app:has(.keyboard-open) .navigation { visibility: hidden; }
+  .cloud-page.keyboard-open { height: calc(var(--chat-window, 100dvh) - 78px); gap: 6px; }
+  .cloud-page.keyboard-open .chat-compose textarea { min-height: 48px; }
+  .calendar-legend { column-gap: 10px; }
+  .cloud-invite .primary { width: 100%; justify-content: center; }
+}
+@media (max-width: 380px) {
+  .calendar-panel { padding-inline: 11px; }
+  .calendar-toolbar { gap: 3px; }
+  .calendar-nav { gap: 3px; }
+  .cloud-header a { font-size: .83rem; }
+}
+@media (prefers-reduced-motion: reduce) { .cloud-active { animation: none; } }
+

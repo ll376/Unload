@@ -5,7 +5,7 @@ export const turnIntents = ['chat','vent','query','create','update','complete','
 export type TurnIntent = typeof turnIntents[number]
 export interface AgentFact { key: string; value: string; source: 'user' | 'task' | 'goal' | 'calendar'; id?: string }
 export interface AgentQuestion { key: string; topic: string; text: string; answer?: string }
-export type StoredProposal = Omit<Proposal, 'state'> & { state: State }
+export type StoredProposal = Omit<Proposal, 'state'> & { state: State; format?: 1 }
 export interface AgentSession {
   conversationSummary: string
   currentIntent: TurnIntent[]
@@ -27,7 +27,7 @@ export function storeProposal(proposal: Proposal, revision: number): StoredPropo
   const { companion, ...state } = proposal.state
   const { dialogue, chat, ...record } = companion ?? { dialogue: undefined, chat: [] }
   return {
-    ...proposal, revision,
+    ...proposal, revision, format:1,
     state: { ...state, revision, companion: companion ? { ...record, chat: [] } as typeof companion : undefined }
   }
 }

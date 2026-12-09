@@ -219,7 +219,7 @@ Unload 不希望成为一个督促人不断工作的效率工具，而希望成�
 
 ## 当前技术实现
 
-课程提交版 **0.4.1** 为本地 Web 应用，支持桌面和窄屏浏览器。界面采用 React 19、TypeScript、Vite 6、原生 CSS 和 Lucide。任务、对话、个人记忆和本地模拟日历保存在浏览器的 IndexedDB。
+课程最终交付版 **V1.0（`v1.0.0`）** 为本地 Web 应用，支持桌面和窄屏浏览器。界面采用 React 19、TypeScript、Vite 6、原生 CSS 和 Lucide。任务、对话、个人记忆和本地模拟日历保存在浏览器的 IndexedDB。
 
 | 层级 | 当前实现 |
 | --- | --- |
@@ -227,6 +227,16 @@ Unload 不希望成为一个督促人不断工作的效率工具，而希望成�
 | Agent | `agentOrchestrator.ts` 组织上下文和 DeepSeek 工具调用，`turnPolicy.ts` 与 `taskExecution.ts` 校验明确指令并构建本地变更。 |
 | 持久化与排程 | `storage.ts` 用 IndexedDB 事务提交。 `scheduler.ts` 根据本地时间、截止、任务依赖和精力档位计算执行时段及风险。 |
 | API | `vite.config.ts` 提供本机同源代理。默认模型为 DeepSeek Flash，Key 只保存在当前标签页会话。 |
+
+小云读取相关会话、任务和偏好，判断意图并提取结构化动作。明确、可逆的动作经本地校验后提交，重算三档计划并同步任务与日历。系统复读确认写入结果后才回复已保存。重大冲突仍需核对。
+
+### 安装与启动
+
+下载源码并解压，建议使用 Node.js 24 LTS。Windows 可双击 `start.bat`。也可在项目目录运行 `npm ci` 和 `npm run dev`，打开 [本机应用](http://127.0.0.1:5173/)。
+
+在「设置」中填入个人 DeepSeek API Key，保留默认 Base URL `https://api.deepseek.com` 与 Model ID `deepseek-flash`，测试连接后保存。新浏览器配置首次启动使用独立的空工作区。下载包仅包含源码和演示截图。已有同源工作区保留其数据。
+
+当前实现小云对话、任务及想法情绪记录、个人记忆、本地模拟日历、三档精力排程、风险提示与本地备份。尚未接入手机原生日历、移动端原生应用、后台推送和跨设备同步。
 
 ## 产品截图
 

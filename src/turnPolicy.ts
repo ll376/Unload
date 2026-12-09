@@ -34,14 +34,16 @@ export function understandTurn(input: string, state: State, session: AgentSessio
   const memory = /^(?:请|帮我|请帮我)?(?:记住|记下我的偏好|忘掉|忘记|不要再记住)|不要反复问我|^我(?:更)?(?:喜欢|习惯|倾向于).{0,10}(?:上午|下午|晚上)|(?:上午|下午|晚上)适合/.test(text)
   const actualFeedback = /实际(?:上)?(?:花|用|耗时)/.test(text)
   const active = state.items.filter(item => item.category === 'task' && (item.status === 'active' || actualFeedback && item.status === 'done'))
-  const named = namedTasks(text, active)
+  const allNamed = namedTasks(text, active)
+  const focused = allNamed.filter(item=>session.activeGoals.includes(item.id))
+  const named = focused.length===1 && allNamed.length>1 && new Set(allNamed.map(item=>canonical(item.title))).size===1 ? focused : allNamed
   const priorityLevel: Item['priority'] | undefined = /(?:优先级|优先程度).{0,8}(?:降|调低|设为低|改为低)|(?:降|调低).{0,8}优先级/.test(text) ? 'low'
     : /(?:优先级|优先程度).{0,8}(?:正常|普通|中等)/.test(text) ? 'normal'
     : /(?:优先级|优先程度).{0,8}(?:提|调高|设为高|改为高)|(?:调高|提高|提升).{0,8}优先级/.test(text) ? 'high' : undefined
   const priority = change && (Boolean(priorityLevel) || correctionsAreReferenced(text) || priorityCorrection.test(text) && named.length>0)
   const supplement = change && !completion && !editing && !priority && named.length===1 &&
     /(?:预计|大约|大概|还要|还需要|需要).{0,10}(?:分钟|小时)/.test(text) && singleDuration(text)!=null
-  const referenced = /这项|这件事|这个|它|刚才那个|这些|那些|这几项|上面/.test(text) || reviewSchedule
+  const referenced = /这项|这件事|这个|它|刚才那个|这些|那些|这几项|这[一二两三四五六七八九十0-9]+(?:个|项|件)|上面/.test(text) || reviewSchedule
   const contextIds = [...(session.activeGoals??[])]
   const referred = referenced ? active.filter(item=>contextIds.includes(item.id) || contextIds.includes(item.work?.goalId??'')) : []
   return { text, planning, readOnly: !change, reviewSchedule, priority, priorityLevel, supplement, completion, editing, reschedule, create:create&&!priority&&!supplement, stash, external, memory, continuation, signals,
@@ -69,6 +71,8 @@ export function resolveLocalAction(state: State, command: Understanding, today =
     }
     const dates = [dateInText(text,clock), /今天|今日|今晚/.test(text) ? today : undefined]
     const requiredOn = dates.find(Boolean) ?? today
+    const count = /这(?:两|二|2)(?:个|项|件)/.test(text) ? 2 : undefined
+    if (count && targets.length!==count) return {reply:'你指的是哪两项任务？告诉我名称，我会按今天必须完成来重排。'}
     const resolved = targets.length ? targets : state.items.filter(item=>item.category==='task'&&item.status==='active'
       && [item.due,item.scheduled,item.work?.targetDay,item.work?.executionDate,item.fixed?.date].includes(requiredOn))
     if (!resolved.length) return { reply:'你指的是哪些任务？告诉我名称，我会更新已有任务并重排。' }
@@ -112,8 +116,8 @@ export function resolveLocalAction(state: State, command: Understanding, today =
       priority: 'normal', createdAt: now, updatedAt: now, sourceId: source.id, origin: 'user' }
     return result({ ...state, items: [item,...state.items], sources: [source,...state.sources] }, [item.id], '已寄存到收件箱。')
   }
-  if (command.completion && command.editing) {
-    const clauses=text.split(/[，,；;。！？]/).map(value=>value.trim()).filter(Boolean)
+  if (command.completion && command.editing || targets.length>1 && !command.create) {
+    const clauses=text.split(/[，,、；;。！？]/).map(value=>value.trim()).filter(Boolean)
     const session=state.companion?.dialogue
     if (session && clauses.length>1) {
       let next=state
@@ -121,7 +125,8 @@ export function resolveLocalAction(state: State, command: Understanding, today =
       const ids:string[]=[]
       const matched=clauses.map(clause=>understandTurn(clause,state,session))
         .filter(part=>!part.readOnly&&(part.completion||part.editing||part.supplement))
-      if (matched.some(part=>part.completion&&!part.editing) && matched.some(part=>part.editing&&!part.completion)) {
+      if (matched.some(part=>part.completion&&!part.editing) && matched.some(part=>part.editing&&!part.completion)
+        || matched.length>=2 && matched.every(part=>part.supplement && part.targets.length===1)) {
         for (const part of matched) {
           const applied=resolveLocalAction(next,understandTurn(part.text,next,session),today,clock)
           if (!applied.proposal?.immediate) {

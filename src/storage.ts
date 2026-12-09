@@ -7,6 +7,7 @@ import { repairAutoTasks } from './taskRepair041'
 import { initialCompanion } from './memory'
 import type { State } from './types'
 import { clearBusinessSession, notifyWorkspace, workspaceId } from './workspaceState'
+import { initialSession } from './agentSession'
 
 const initial = (): State => ({ revision: 0, items: [], sources: [], preferences: { energy: 'normal', name: '' }, energyLog: [] })
 const stores = ['workspace', 'companion', 'mockCalendar']
@@ -76,7 +77,26 @@ export async function loadState(): Promise<State> {
       const repair=repairAutoTasks(merged)
       if(repair?.backup.length) transaction.objectStore('workspace').add({items:repair.backup,plan:current.plan,
         pending:current.companion?.dialogue?.pendingProposal,backedUpAt:new Date().toISOString()},'task-repair-041')
-      const synced = syncCalendarTasks(repair?.state??merged)
+      let compatible = repair?.state??merged
+      const savedSession = compatible.companion?.dialogue
+      if (savedSession) {
+        const defaults = initialSession()
+        const invalid = Object.entries(defaults).some(([field,value])=>Array.isArray(value)
+          ? !Array.isArray(savedSession[field as keyof typeof savedSession])
+          : typeof savedSession[field as keyof typeof savedSession]!==typeof value)
+        const draft = savedSession.pendingProposal
+        const expired = Boolean(draft && (draft.format!==1 || draft.revision!==current.revision
+          || current.plan?.date && current.plan.date!==localDate()))
+        if (invalid || expired) {
+          transaction.objectStore('workspace').add({state:current,backedUpAt:new Date().toISOString()},'session-repair-'+crypto.randomUUID())
+          const dialogue = {...savedSession}
+          Object.assign(dialogue,Object.fromEntries(Object.entries(defaults).filter(([field,value])=>Array.isArray(value)
+            ? !Array.isArray(savedSession[field as keyof typeof savedSession])
+            : typeof savedSession[field as keyof typeof savedSession]!==typeof value)))
+          compatible = {...compatible,companion:{...compatible.companion!,dialogue:{...dialogue,pendingProposal:undefined}}}
+        }
+      }
+      const synced = syncCalendarTasks(compatible)
       const planNeedsRefresh = synced.items.some(row=>row.category==='task'&&row.status==='active')
         && (synced.plan?.date!==localDate() || !synced.plan?.modes?.normal.blocks)
       loaded = synced !== current || planNeedsRefresh ? { ...refreshPlans(synced), revision: current.revision + 1 } : current

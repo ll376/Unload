@@ -1,7 +1,7 @@
 export const priorityCorrection = /(?:今天|今晚|今日).{0,9}(?:必须|务必|一定|优先|先做)(?:要)?(?:完成|做完|处理|搞定)?|(?:都|这几项|这些).{0,8}(?:必须|优先|最紧急)|(?:调高|提高|提升|设为).{0,9}优先级/
 export const planChallenge = /(?:为什么|怎么|咋|没看到).{0,16}(?:没[有被]?|未|不|没看到).{0,6}(?:排进|排入|安排|显示|算进)|(?:没有|没|未)(?:排进|排入).{0,12}(?:今日|今天|精力|计划)|(?:今日精力|今日计划).{0,12}(?:为什么|怎么|不对|有问题)/
 export const correctionsAreReferenced = (text:string) => priorityCorrection.test(text) &&
-  (/这些|那些|这几|上面|刚才|优先级|^把/.test(text) || planChallenge.test(text))
+  (/这些|那些|这几|这[一二两三四五六七八九十0-9]+(?:个|项|件)|上面|刚才|优先级|^把/.test(text) || planChallenge.test(text))
 export const vagueCompetition = /^(?:我)?(?:还有|有|得|要|还要)?(?:一[个项])?(?:比赛|竞赛)(?:要|得|需要)?准备[。！]?$/
 
 export function taskLabel(text:string) {
